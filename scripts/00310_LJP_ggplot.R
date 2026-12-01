@@ -8,9 +8,18 @@ plot_lj <- function(
     yAchse = "Messwert"
 ) {
   
+  violations <- unique(c(
+    rule_1_3s(x, mean, sd),
+    rule_2_2s(x, mean, sd),
+    rule_R_4s(x, mean, sd),
+    rule_4_1s(x, mean, sd),
+    rule_10x(x, mean, sd)
+  ))
+  
   df <- data.frame(
     Day = seq_along(values),
-    Value = values
+    Value = values,
+    violated = seq_along(values) %in% violations
   )
   
   ggplot(df, aes(x = Day, y = Value)) +
@@ -75,7 +84,20 @@ plot_lj <- function(
     
     # Messwerte
     geom_line(colour = "darkgray") +
-    geom_point(shape = 21, size = 3, colour = "darkgray", fill = "white") +
+    geom_point(
+      shape = 21, 
+      size = 3, 
+      colour = violated,
+      fill = "white") +
+    
+    # Farbe der Punkte
+    scale_colour_manual(
+      values = c(
+        "FALSE" = "darkgray",
+        "TRUE"  = "red"
+      ),
+      guide = "none"
+    ) +
     
     # Mittelwert
     geom_hline(

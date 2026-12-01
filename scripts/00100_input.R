@@ -18,6 +18,9 @@
 # Erstellt: 13.11.2026
 # =================================================
 
+# librarys
+library(tidyverse)
+
 # Workspace bereinigen!
 rm(list = ls(all.names = TRUE))
 
@@ -28,7 +31,8 @@ graphics.off()
 cat("\014") 
 
 # Funktiopnen einlesen
-source("R/read_rds_auto.R")
+source("R/read_measurements.R")
+source("R/LJP_ggplot.R")
 
 # heutiges Datum
 today <- format(Sys.Date(), format = "%d.%m.%Y")
@@ -37,7 +41,7 @@ today <- format(Sys.Date(), format = "%d.%m.%Y")
 author <- "BioAB28V"
 
 # Dateiname
-datafile <- "data_1"
+datafile <- "data_3"
 
 # Verzeichis
 directory <- "data/raw"
@@ -52,28 +56,46 @@ kontr_chnr <- "LT143 HN"
 kontr_bez <- "Kontrolle normal"
 
 # Zielwert der Kontrollwerte
-target <- 110
+zielwert <- 110
 
 # Standardabweichung der Kontrollwerte
-sd <- 1.84
+sd_abw <- 1.84
 
 # die Funktion  read_sv_auto() liest eine CSV-Datei ein und übergibt die Daten 
 # der Variable dataset
-dataset <- read_rds_auto(paste0(directory, "/", datafile, ".rds"))
+
+dataset <- read_measurements(paste0(directory, "/", datafile, ".csv"))
+
+
+# Aufruf der Funktion LJP_ggplot() aus dem Script 00310_LJP_ggplot.R
+plot_aqc <- LJP_ggplot(
+  values = dataset$value,
+  target = zielwert,
+  sd = sd_abw,
+  title = "Levey-Jennings-Diagramm",
+  yAchse = "Messwert"
+)
+
+
+saveRDS(
+  plot_aqc,
+  "data/processed/plot_aqc.rds"
+)
 
 
 # Erstelle Report
 quarto::quarto_render(input = "reports/Aufgabe_A.qmd", 
-                   output_format = "docx",
+                   output_format = "revealjs",
                    execute_params = list(
                      dataset = dataset,
                      today = today,
                      author = author,
                      xEinheit = xEinheit,
-                     target = target,
-                     sd = sd,
+                     target = zielwert,
+                     sd = sd_abw,
                      kontr_chnr = kontr_chnr,
-                     kontr_bez = kontr_bez
+                     kontr_bez = kontr_bez,
+                     datafile = paste0(datafile, ".csv")
                    ))
 
 

@@ -9,7 +9,7 @@ today <- format(Sys.Date(), format = "%d.%m.%Y") # heutiges Datum
 # Version: 1.0
 # =-=-=-=-=-=-=-=-=-=-=-=-=-=-=--=-=-=-=-=-=-=--=-=-=-=-=-=-=--=-=-=-=-=-=-=
 
-mw <- mean(dataset$V1)
-sd <- sd(dataset$V1)
-cv <- sd/mw*100
-bias <- (mw-target)/target*100
+anqc_mw <- mean(dataset$value)
+anqc_sd <- sd(dataset$value)
+anqc_cv <- anqc_sd/anqc_mw*100
+anqc_bias <- (anqc_mw-zielwert)/zielwert*100

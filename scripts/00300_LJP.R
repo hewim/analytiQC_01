@@ -24,7 +24,7 @@ par(mar = c(5, 3, 3, 4))
 # Beginn des der plot()-Funktion
 plot(
   # Merkmalsgrößen werden gegen die Messgößen aufgetragen
-  c(1:length(dataset$Tag)), dataset$Glukose, ####
+  c(1:length(dataset$value)), dataset$value, ####
   # keine Anzeige der Daten
   type = "n",                        
   # keine Achsen Anzeigen
@@ -34,9 +34,9 @@ plot(
   # keine Beschriftung der y-Achse
   ylab = "",      
   # Länge der x-Achse mit Verlängerung
-  xlim=c(0,nrow(dataset)+1), ####
+  xlim=c(0,length(dataset$value)+1), ####
   # Länge der x-Achse mit Verlängerung
-  ylim = c(target - 4*sd, target + 4*sd), ####
+  ylim = c(zielwert - 4*sd_abw, zielwert + 4*sd_abw), ####
   # Achsen schneiden im 0-Punkt
   xaxs = "i", yaxs = "i"                
 ) 
@@ -80,7 +80,7 @@ axis(
   # Stärke der Achse
   lwd = 0,
   # Anzahl der Ticks
-  at = c(1,seq(5, nrow(dataset), by = 5)),
+  at = c(1,seq(5, length(dataset$value), by = 5)),
   # Ausrichtung der Ticks
   tck=0.01,
   # Stärke der Ticks
@@ -143,7 +143,7 @@ title(
 # Horizontale Linien
 abline(
   # vertikale Linie
-  h = target + c(-3, -2, -1, 0, 1, 2, 3)*sd,
+  h = zielwert + c(-3, -2, -1, 0, 1, 2, 3)*sd_abw,
   # Farbe der Linie
   col = c("firebrick", "darkorange3", "darkseagreen","cornflowerblue", "darkseagreen", "darkorange3", "firebrick"),
   # Linientyp
@@ -159,7 +159,7 @@ abline(
 
 points(
   # darzustellende Daten
-  dataset$Tag,dataset$Glukose, ####
+  c(1:length(dataset$value)), dataset$value, ####
   # Art der Punkte
   pch = 21,
   # Größe der Datenpunkte
